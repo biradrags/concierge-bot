@@ -6,16 +6,7 @@
 
 ## Референс проект
 
-**Всё копируем из metrika-bot и точечно правим под hotel-архитектуру.**
-Путь к референсу: `../metrika-bot`
-
-Вместо генерации с нуля — `cp`, затем точечное обновление контента:
-```bash
-cp ../metrika-bot/pyproject.toml .
-cp ../metrika-bot/scripts/run_tests.sh scripts/
-cp ../metrika-bot/tests/conftest.py tests/
-# и т.д.
-```
+Форма бота - `../plastic-bot` и шаблон `../_infra/bira-scaffold` (`workspace-map.md`, «Библиотеки и референсы»); обвязка импортируется из bira-core, файлы из соседних ботов не копируются.
 
 ---
 
@@ -66,7 +57,6 @@ concierge-bot/
 │   ├── unit/
 │   └── integration/          # e2e не заведён — нет userbot-контура в этом проекте
 ├── scripts/
-│   ├── rules_check.py        # семантические проверки (Decimal и т.д.)
 │   └── seed.py
 ├── .github/workflows/
 │   └── fly-deploy.yml
@@ -85,11 +75,10 @@ ORM-модели: `concierge_bot/db/models.py` (Hotel, Service, Guest, Booking).
 
 ---
 
-## Config (по аналогии с metrika/config.py)
+## Config
 
-- Копируй `metrika/config.py` → убери metrika-специфику → адаптируй поля
 - Обязательные поля в `ProductionConfig`: `TELEGRAM_BOT_TOKEN`
-- `get_config()` — тот же паттерн: `APP_ENV` → нужный класс
+- `get_config()` — `APP_ENV` → нужный класс
 
 ---
 
